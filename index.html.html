@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frosté</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;1,400&family=Josefin+Sans:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, elegant, quiet winter fine dining
+   IDEA: the Frosté menu as a little booklet — one page at a time
+   PICTURE: the team's snowy pink cabin scene behind every page
+   COLOUR and TYPE: blush cream, cocoa ink, copper; Cormorant + Crimson + Josefin, Noto Naskh for Arabic
+   LAYOUT: top bar, one page in view, app-style bottom bar (Home · Menu · Visit) */
+:root{color-scheme:light;--bg:#f7ebe6;--card:#fbf3efe6;--ink:#2a1b16;--soft:#6a4c40;--cu:#9a5a32;--rule:#dcc2b5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) url(bg.jpg) center bottom/cover no-repeat}
+body{background:var(--bg);color:var(--ink);font:19px/1.6 "Crimson Pro",Georgia,serif;overflow-x:clip;min-height:100svh}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.lab{font:600 15px/1.3 "Josefin Sans",system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--cu)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+html[lang=ar] body{font-family:"Noto Naskh Arabic","Crimson Pro",serif;font-size:18px;line-height:1.8}
+html[lang=ar] :is(.lab,.btn,.bar button,.tile span,.sec-h,.open,.tag,.big,.note,.nav-b,.pg-t){font-family:"Noto Naskh Arabic",serif;letter-spacing:0;font-style:normal;text-transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#snow{display:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;top:0;inset-inline:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px;padding:0 max(4vw,14px);background:#f7ebe6f2;border-bottom:1px solid var(--rule)}
+.brand{border:0;background:none;cursor:pointer;font:500 24px/1 "Cormorant Garamond",serif;letter-spacing:.24em;padding:8px 0;min-height:44px}
+.lang{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--cu);background:var(--bg);color:var(--cu);font:700 16px/1 "Noto Naskh Arabic","Josefin Sans",sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+</style>
+<header class="top">
+  <button class="brand" type="button" data-go="home" dir="ltr">FROSTÉ</button>
+  <button class="lang" id="lang" type="button" lang="ar">عربي</button>
+</header>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<style>
+main{padding:78px max(4vw,16px) 110px;min-height:100svh}
+.view{display:none;max-width:780px;margin:0 auto;animation:in .45s ease-out}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.paper{background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:clamp(22px,5vw,44px);box-shadow:0 10px 40px #5a32201a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px/1 "Josefin Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--cu);background:#fff8f3cc;color:#5a3220;cursor:pointer}
+.btn.fill{background:var(--cu);color:#fff8f3}
+html[lang=ar] .btn{font-size:18px}
+</style>
+<main>
+
+<style>
+.home{text-align:center;padding-top:clamp(30px,10vh,110px)}
+.home h1{font:400 clamp(54px,13vw,108px)/1 "Cormorant Garamond",serif;letter-spacing:.22em;margin:0 0 14px;padding-inline-start:.22em}
+.tag{font:italic 400 clamp(22px,2.8vw,27px)/1.3 "Crimson Pro",serif;color:#8a4f2c;margin:0}
+.flake{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto;color:var(--cu);font-size:14px}
+.flake::before,.flake::after{content:"";width:84px;height:1px;background:var(--cu)}
+.home .lab{color:var(--ink);font-size:14px}
+html[lang=ar] .home .lab{font-size:17px;font-weight:700}
+.open{margin:22px 0 0;font:italic 21px/1.4 "Crimson Pro",serif;color:#3b261d}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+</style>
+<section class="view home" id="v-home">
+  <h1 dir="ltr">FROSTÉ</h1>
+  <p class="tag" data-t="tag">A season of warm flavors</p>
+  <div class="flake" aria-hidden="true">❄</div>
+  <p class="lab" data-t="raca">Royal Academy of Culinary Arts</p>
+  <p class="open" data-t="open">7 – 17 December · 6:00 – 9:00 PM</p>
+  <div class="cta">
+    <button class="btn fill" type="button" data-go="menu" data-t="view">View menu</button>
+    <a class="btn" href="tel:+962799974333" data-t="book">Book a table</a>
+  </div>
+</section>
+
+<style>
+.pg-t{font:500 clamp(34px,5vw,46px)/1.05 "Cormorant Garamond",serif;text-align:center;margin:0 0 6px}
+.pg-s{text-align:center;margin:0 0 24px;color:var(--soft);font-style:italic}
+html[lang=ar] .pg-t{font-weight:700;font-size:clamp(28px,4vw,36px)}html[lang=ar] .pg-s{font-style:normal}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:112px;padding:16px 10px;border:1px solid var(--rule);border-radius:18px;background:var(--card);cursor:pointer;text-align:center;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--cu)}
+.tile b{font:600 24px/1.15 "Cormorant Garamond",serif}
+html[lang=ar] .tile b{font:700 20px/1.4 "Noto Naskh Arabic",serif}
+.tile span{font:600 12px/1 "Josefin Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cu)}
+html[lang=ar] .tile span{font-size:14px}
+@media(max-width:340px){.tiles{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-menu">
+  <div class="paper">
+    <h2 class="pg-t" data-t="ourMenu">Our Menu</h2>
+    <p class="pg-s" data-t="choose">Choose a section</p>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<style>
+.sec-h{display:flex;align-items:center;gap:16px;margin:0 0 24px;font:600 17px/1.2 "Josefin Sans",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--cu)}
+html[lang=ar] .sec-h{font-size:22px;font-weight:700}
+.sec-h::before,.sec-h::after{content:"";flex:1;height:1px;background:var(--cu);opacity:.6}
+.dish{margin:0 0 22px}
+.row{display:flex;align-items:baseline;gap:10px}
+.row h3{margin:0;font:600 clamp(24px,2.9vw,28px)/1.25 "Cormorant Garamond",serif}
+.row i{flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-5px);min-width:20px}
+.row b{flex:none;font:600 23px/1 "Cormorant Garamond",serif;color:var(--cu);white-space:nowrap}
+.row b small{font:600 13px/1 "Josefin Sans",sans-serif;letter-spacing:.06em}
+html[lang=ar] .row b small{font:700 16px/1 "Noto Naskh Arabic",serif;letter-spacing:0}
+.row b.c{font:italic 17px "Crimson Pro",serif}
+.dish p{margin:4px 0 0;font-style:italic;color:var(--soft)}
+html[lang=ar] .dish p{font-style:normal}
+.note{text-align:center;color:var(--soft);font-style:italic;font-size:16px;margin:26px auto 0;max-width:56ch}
+.note .lab{display:block;margin-top:10px;font-size:13px;color:var(--ink)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.pager .btn{flex:1;padding:0 14px;font-size:14px;letter-spacing:.08em}
+html[lang=ar] .pager .btn{font-size:16px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;cursor:pointer;color:var(--cu);font:600 14px/1 "Josefin Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;padding:0}
+html[lang=ar] .back{font:700 16px/1 "Noto Naskh Arabic",serif;letter-spacing:0}
+</style>
+<section class="view" id="v-cat">
+  <button class="back" type="button" data-go="menu" id="backBtn">‹ Menu</button>
+  <div class="paper" id="cat"></div>
+  <div class="pager" id="pager"></div>
+</section>
+
+<style>
+.boxes{display:grid;gap:14px}
+.box{padding:22px 18px;border:1px solid var(--rule);border-radius:18px;background:var(--bg);text-align:center}
+.box .lab{display:block;margin-bottom:10px}
+html[lang=ar] .box .lab{font-size:17px;font-weight:700}
+.big{font:600 29px/1.2 "Cormorant Garamond",serif;margin:0}
+html[lang=ar] .big{font-weight:700;font-size:24px}
+.box p{margin:6px 0 0}
+.box .btn{margin-top:14px}
+.num{white-space:nowrap;font:600 21px "Josefin Sans",sans-serif;letter-spacing:.04em}
+</style>
+<section class="view" id="v-visit">
+  <div class="paper">
+    <h2 class="pg-t" data-t="visit">Visit Frosté</h2>
+    <p class="pg-s" data-t="proj">A student restaurant project by Group 4.4</p>
+    <div class="boxes">
+      <div class="box"><span class="lab" data-t="hours">Hours</span><p class="big" data-t="time">6:00 – 9:00 PM</p><p data-t="dates">7 – 17 December</p></div>
+      <div class="box"><span class="lab" data-t="loc">Location</span><p class="big" data-t="raca">Royal Academy of Culinary Arts</p><p data-t="addr">188 King Abdullah II St., Amman</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Royal+Academy+of+Culinary+Arts+Amman" data-t="maps">Open in Maps</a></div>
+      <div class="box"><span class="lab" data-t="res">Reservations</span><p class="num" dir="ltr">+962 79 997 4333</p><p data-t="callmsg">Call us to book your table</p><a class="btn fill" href="tel:+962799974333" data-t="call">Call now</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.bar{position:fixed;bottom:0;inset-inline:0;z-index:25;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#f7ebe6f5;border-top:1px solid var(--rule);padding:6px max(3vw,8px) calc(6px + env(safe-area-inset-bottom))}
+.bar button{border:0;background:none;cursor:pointer;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:14px;font:600 12px/1 "Josefin Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+html[lang=ar] .bar button{font-size:15px;font-weight:700}
+.bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bar button.on{color:var(--cu);background:#9a5a3214}
+</style>
+<nav class="bar" aria-label="Pages">
+  <button type="button" data-go="home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span data-t="home">Home</span></button>
+  <button type="button" data-go="menu" data-tab="menu"><svg viewBox="0 0 24 24"><path d="M6 3v8a2 2 0 0 0 2 2v8M10 3v8a2 2 0 0 1-2 2M8 3v6M17 21V3c-2 0-3.5 2.5-3.5 6S15 13 17 13"/></svg><span data-t="menuTab">Menu</span></button>
+  <button type="button" data-go="visit" data-tab="visit"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-t="visitTab">Visit</span></button>
+</nav>
+
+<script>
+{
+const M=[
+ ["begin","To Begin","للبداية",[["Sweet Potato Bun",["complimentary","ضيافة"],"A soft, golden bun made with roasted sweet potato and topped with sesame and nigella, served with our pomegranate & lemon butter.","خبز طري ذهبي محضّر بالبطاطا الحلوة المشوية، مزيّن بالسمسم وحبة البركة، ويُقدّم مع زبدة الرمان والليمون."]]],
+ ["cold","Cold Appetizers","مقبلات باردة",[
+  ["Green Garden Salad",4,"Fresh garden leaves with fruit and avocado, dressed with lemon and passion fruit, and finished with a light citrus foam.","أوراق خضراء طازجة مع الفواكه والأفوكادو، بصلصتَي الليمون والباشن فروت، ورغوة حمضيات خفيفة."],
+  ["Black Gold Eggplant",4,"Layers of smoky roasted eggplant with a bright, slightly sour beetroot mutabbal and a warm, subtly spiced makmour sauce.","طبقات من الباذنجان المشوي المدخّن، مع متبّل الشمندر بنكهته الحامضة المنعشة، وصوص المكمور الدافئ بتوابله الخفيفة."],
+  ["Shrimp Ceviche",4,"Citrus-dressed shrimp with fresh avocado and a creamy Japanese mayo.","قريدس متبّل بالحمضيات مع الأفوكادو الطازج ومايونيز ياباني كريمي."]]],
+ ["hot","Hot Appetizers","مقبلات ساخنة",[
+  ["Batata Harra with Sujuk",4,"Spiced potatoes and sujuk over creamy mash, finished with potato crisps and green oil.","بطاطا متبّلة بالبهارات وسجق، فوق بطاطا مهروسة كريمية، مع رقائق البطاطا وزيت الأعشاب."],
+  ["Chicken Balls",4,"Crispy chicken bites in a sweet chilli glaze, with quick pickles and spring onion.","قطع دجاج مقرمشة بصوص الفلفل الحلو، مع مخلّل خفيف وبصل أخضر."],
+  ["Roasted Pumpkin Soup",4,"A velvety soup of roasted pumpkin and sweet potato, finished with cream and sweet potato crisps.","شوربة ناعمة من اليقطين والبطاطا الحلوة المشويين، مع الكريمة ورقائق البطاطا الحلوة."]]],
+ ["mains","Main Courses","الأطباق الرئيسية",[
+  ["Beef Blade",7,"Seared beef blade topped with a roasted mushroom, served with creamy mushroom polenta, glazed baby carrots and chicken jus.","شريحة كتف بقري محمّرة يعلوها فطر مشوي، مع بولنتا الفطر الكريمية وجزر صغير لامع وصوص مرق الدجاج."],
+  ["Chicken Musakhan Wellington",7,"Our twist on musakhan: sumac chicken and onion wrapped in golden puff pastry, with a cucumber and yogurt sauce.","لمستنا الخاصة على المسخّن: دجاج بالسماق والبصل ملفوف بعجينة البف الذهبية، مع صوص الخيار واللبن."],
+  ["Pan-Seared Sea Bass",7,"Sea bass with crisp skin, baby potatoes, asparagus and capers, finished with a light lemon foam.","سمك سي باس بجلد مقرمش مع بطاطا صغيرة وهليون وكبر، ورغوة ليمون خفيفة."],
+  ["Green Risotto",7,"Creamy risotto with basil, spinach and green beans, finished with vegetarian hard cheese.","ريزوتو كريمي بالريحان والسبانخ والفاصوليا الخضراء، مع جبنة صلبة مناسبة للنباتيين."]]],
+ ["desserts","Desserts","الحلويات",[
+  ["Sticky Toffee Pudding",4,"Warm date pudding with toffee sauce, vanilla ice cream and caramelised almonds.","بودينغ التمر الدافئ بصوص التوفي، مع آيس كريم الفانيلا واللوز المكرمل."],
+  ["Kunafa Cannoli",4,"Crisp kunafa shells filled with Greek yogurt and mascarpone cream, with pistachio and fresh strawberry.","أصابع كنافة مقرمشة محشوة بكريمة اللبن اليوناني والماسكاربوني، مع الفستق الحلبي والفراولة الطازجة."],
+  ["Winter Triple Panna Cotta",4,"Three winter layers: cinnamon panna cotta, apple and orange mousse, and an apple topping.","ثلاث طبقات شتوية: بانا كوتا بالقرفة، وموس التفاح والبرتقال، وطبقة من التفاح."]]],
+ ["mocktails","Mocktails","موكتيلز",[
+  ["Santorini Sunset",3,"Grape juice with lemon, honey and pomegranate, garnished with blackberry.","عصير العنب مع الليمون والعسل والرمان، ومزيّن بحبّات البلاك بيري."],
+  ["Rosemary & Pomegranate Spritz",3,"Grape and pomegranate with sparkling water, fresh rosemary and citrus.","عصير العنب والرمان مع المياه الغازية وإكليل الجبل الطازج والحمضيات."]]],
+ ["coffee","Coffee & Tea","القهوة والشاي",[
+  ["Americano",2,"Served with a cookie.","يُقدّم مع قطعة كوكيز."],
+  ["Espresso",2,"Served with a cookie.","يُقدّم مع قطعة كوكيز."],
+  ["Tea",2,"Served with lemon on request, and a cookie.","يُقدّم مع الليمون حسب الطلب، وقطعة كوكيز."]]]
+];
+
+const T={
+ en:{tag:"A season of warm flavors",raca:"Royal Academy of Culinary Arts",open:"7 – 17 December · 6:00 – 9:00 PM",book:"Book a table",view:"View menu",visit:"Visit Frosté",proj:"A student restaurant project by Group 4.4",hours:"Hours",time:"6:00 – 9:00 PM",dates:"7 – 17 December",loc:"Location",addr:"188 King Abdullah II St., Amman",maps:"Open in Maps",res:"Reservations",callmsg:"Call us to book your table",call:"Call now",visitTab:"Visit",note:"Please inform your server of any allergies or dietary requirements before ordering. Our kitchen handles gluten, dairy, eggs, nuts, sesame, fish, shellfish and soy.",prices:"Prices in JOD",sw:"عربي",title:"Frosté Menu"},
+ ar:{tag:"موسمٌ من النكهات الدافئة",raca:"الأكاديمية الملكية لفنون الطهي",open:"من 7 لغاية 17 كانون الأول · من 6 لـ 9 مساءً",book:"احجز طاولة",view:"شوف المنيو",visit:"زورونا في Frosté",proj:"مشروع مطعم طلابي – المجموعة 4.4",hours:"أوقات العمل",time:"من 6 لـ 9 مساءً",dates:"من 7 لغاية 17 كانون الأول",loc:"الموقع",addr:"188 شارع الملك عبدالله الثاني، عمّان",maps:"افتح على الخريطة",res:"الحجوزات",callmsg:"اتصل فينا لحجز طاولتك",call:"اتصل الآن",visitTab:"زورونا",note:"يرجى إبلاغ النادل بأي حساسية أو متطلبات غذائية قبل الطلب. يتعامل مطبخنا مع: القمح، الألبان، البيض، المكسرات، السمسم، السمك، القشريات والصويا.",prices:"الأسعار بالدينار الأردني",sw:"English",title:"منيو Frosté"}
+};
+
+Object.assign(T.en,{home:"Home",menuTab:"Menu",ourMenu:"Our Menu",choose:"Choose a section",back:"‹ Menu",prev:"‹ ",next:" ›",items:n=>n+(n>1?" items":" item")});
+Object.assign(T.ar,{home:"الرئيسية",menuTab:"المنيو",ourMenu:"المنيو",choose:"اختار القسم",back:"› المنيو",prev:"› ",next:" ‹",items:n=>n===1?"صنف واحد":n===2?"صنفين":n+" أصناف"});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let L='en',route='home';
+const price=(p,ar)=>Array.isArray(p)?esc(p[ar?1:0]):`${esc(p)} <small>${ar?'د.أ':'JOD'}</small>`;
+const drawCat=()=>{
+ const i=M.findIndex(x=>x[0]===route);if(i<0)return;const ar=L==='ar',t=T[L],k=ar?2:1,sec=M[i];
+ $('cat').innerHTML=`<h2 class="sec-h">${esc(sec[k])}</h2>`+sec[3].map(([n,p,en,a])=>`<div class="dish"><div class="row"><h3 dir="ltr">${esc(n)}</h3><i></i><b class="${Array.isArray(p)?'c':''}">${price(p,ar)}</b></div><p>${esc(ar?a:en)}</p></div>`).join('')+
+  `<p class="note">❄<br>${esc(t.note)}<span class="lab">${esc(t.prices)}</span></p>`;
+ const pv=M[i-1],nx=M[i+1];
+ $('pager').innerHTML=(pv?`<button class="btn" type="button" data-go="${pv[0]}">${esc(t.prev+pv[k])}</button>`:'<span></span>')+(nx?`<button class="btn fill" type="button" data-go="${nx[0]}">${esc(nx[k]+t.next)}</button>`:`<button class="btn fill" type="button" data-go="visit">${esc(t.visitTab+t.next)}</button>`);
+};
+const draw=()=>{
+ const ar=L==='ar',t=T[L],k=ar?2:1;
+ document.documentElement.lang=L;document.documentElement.dir=ar?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});
+ $('lang').textContent=t.sw;$('lang').lang=ar?'en':'ar';$('backBtn').textContent=t.back;
+ $('tiles').innerHTML=M.map(x=>`<button class="tile" type="button" data-go="${x[0]}"><b>${esc(x[k])}</b><span>${esc(t.items(x[3].length))}</span></button>`).join('');
+ drawCat();
+};
+const show=(r,push)=>{
+ const isCat=M.some(x=>x[0]===r);if(!isCat&&!['home','menu','visit'].includes(r))r='home';
+ route=r;const v=isCat?'cat':r;
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+ document.querySelectorAll('.bar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===(isCat?'menu':r)));
+ const sec=M.find(x=>x[0]===r);document.title=sec?`${sec[L==='ar'?2:1]} · Frosté`:(L==='ar'?T.ar.title:'Frosté');
+ if(isCat)drawCat();
+ scrollTo(0,0);
+};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();const r=g.dataset.go;if(location.hash==='#'+r)show(r);else location.hash=r});
+$('lang').addEventListener('click',()=>{L=L==='ar'?'en':'ar';draw();show(route,false)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)||'home',false));
+const h=location.hash.slice(1);
+if(h==='ar'){L='ar';draw();show('home',false)}else{draw();show(h||'home',false)}
+}
+</script>
+<script>
+{
+const c=document.getElementById('snow'),x=c.getContext('2d');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm&&x){
+ let W,H,F=[],run=true,last=0;
+ const dpr=Math.min(devicePixelRatio||1,1.5);
+ const spr=document.createElement('canvas');spr.width=spr.height=32;
+ const g=spr.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);
+ gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.5,'rgba(255,250,248,.9)');gr.addColorStop(.75,'rgba(214,180,172,.35)');gr.addColorStop(1,'rgba(214,180,172,0)');
+ g.fillStyle=gr;g.fillRect(0,0,32,32);
+ const size=()=>{W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(Math.min(110,Math.max(40,W*H/9000)));
+  while(F.length<n)F.push(mk(true));F.length=n};
+ const mk=t=>{const r=Math.random()*3.8+1.6;return{x:Math.random()*W,y:t?Math.random()*H:-10,r,v:r*.28+.25,s:Math.random()*6.28,w:Math.random()*.6+.2,a:Math.random()*.4+.55}};
+ const tick=now=>{if(!run)return;const dt=Math.min((now-last)/16.7,3)||1;last=now;
+  x.clearRect(0,0,W,H);
+  for(const f of F){f.y+=f.v*dt;f.s+=.012*dt;f.x+=Math.sin(f.s)*f.w*dt;
+   if(f.y>H+10){Object.assign(f,mk(false))}if(f.x>W+10)f.x=-10;if(f.x<-10)f.x=W+10;
+   x.globalAlpha=f.a;const d=f.r*2.4;x.drawImage(spr,f.x-d/2,f.y-d/2,d,d)}
+  requestAnimationFrame(tick)};
+ const ro=new ResizeObserver(size);ro.observe(document.documentElement);size();
+ document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run){last=performance.now();requestAnimationFrame(tick)}});
+ requestAnimationFrame(tick);
+}
+}
+</script>
+</body>
+</html>
